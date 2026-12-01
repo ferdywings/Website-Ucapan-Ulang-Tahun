@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Jungle Adventure</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="welcome.css">
+</head>
+
+<body>
+
+    <main class="welcome-page">
+
+        <!-- Background -->
+        <div class="background-overlay"></div>
+        <div class="sunlight"></div>
+
+        <!-- Decorative elements -->
+        <div class="decor leaf leaf-two">🍃</div>
+        <div class="decor butterfly butterfly-one">🦋</div>
+        <div class="decor butterfly butterfly-two">🦋</div>
+
+        <!-- Animals on the left -->
+        <div class="animal-stage">
+
+            <img
+                src="../assets/animals/elephant.png"
+                alt="Elephant"
+                class="animal animal-elephant"
+            >
+
+            <img
+                src="../assets/animals/lion.png"
+                alt="Lion"
+                class="animal animal-lion"
+            >
+
+            <!-- Animals on the right -->
+
+            <img
+                src="../assets/animals/monkey.png"
+                alt="Monkey"
+                class="animal animal-monkey"
+            >
+
+            <img
+                src="../assets/animals/giraffe.png"
+                alt="Giraffe"
+                class="animal animal-giraffe"
+            >
+
+            <img
+                src="../assets/animals/panda.png"
+                alt="Panda"
+                class="animal animal-panda"
+            >
+
+        </div>
+
+        <!-- Main content -->
+        <section class="welcome-content">
+
+            <div class="welcome-label">
+                <span>🌴</span>
+                HARI SPESIAL UNTUK SESEORANG YANG AKU SAYANGI
+                <span>🌴</span>
+            </div>
+
+            <h1 class="welcome-title">
+                Welcome to a
+                <span>Birthday Zoo!</span>
+            </h1>
+
+            <p class="welcome-description">
+                Semoga Kamu Menyukai Website ini!
+            </p>
+
+            <button class="start-button" id="startButton">
+                <span>Mulai</span>
+                <span class="button-arrow">➜</span>
+            </button>
+
+            <p class="welcome-footer">
+                Website Ini Dari Cupelmen ✨
+            </p>
+
+        </section>
+
+        <div class="bottom-decoration">
+            🌿 &nbsp; 🌼 &nbsp; 🍃 &nbsp; 🌸 &nbsp; 🌿
+        </div>
+
+    </main>
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.14.2/gsap.min.js"></script>
+
+    <!-- JavaScript -->
+    <script src="welcome.js"></script>
+
+</body>
+</html>

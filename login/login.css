@@ -1,0 +1,597 @@
+
+/* ==================================
+   GLOBAL
+================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Nunito', sans-serif;
+    overflow-x: hidden;
+}
+
+/* ==================================
+   LOGIN PAGE
+================================== */
+
+.login-page {
+    position: relative;
+
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 12px 15px;
+
+    background-image: url("../assets/images/bg login.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    overflow: hidden;
+}
+
+/* ==================================
+   BACKGROUND
+================================== */
+
+.background-overlay {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        135deg,
+        rgba(5, 35, 20, 0.78),
+        rgba(18, 65, 36, 0.65),
+        rgba(4, 25, 15, 0.80)
+    );
+
+    z-index: 1;
+}
+
+.sunlight {
+    position: absolute;
+
+    width: 600px;
+    height: 600px;
+
+    top: -250px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    background: radial-gradient(
+        circle,
+        rgba(255, 230, 150, 0.22),
+        transparent 70%
+    );
+
+    z-index: 1;
+}
+
+/* ==================================
+   LOGIN CARD
+================================== */
+
+.login-card {
+    position: relative;
+    z-index: 5;
+
+    width: 100%;
+    max-width: 390px;
+
+    padding: 20px 25px;
+
+    text-align: center;
+
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 24px;
+
+    background: rgba(255,255,255,0.15);
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    box-shadow:
+        0 25px 70px rgba(0,0,0,0.30),
+        inset 0 1px 2px rgba(255,255,255,0.3);
+}
+
+/* ==================================
+   LOGIN HEADER
+================================== */
+
+.login-icon {
+    font-size: 35px;
+    margin-bottom: 5px;
+}
+
+.login-label {
+    color: #ffe9a5;
+
+    font-size: 10px;
+    font-weight: 900;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 7px;
+}
+
+.login-card h1 {
+    font-family: 'Baloo 2', cursive;
+
+    color: #ffffff;
+
+    font-size: 30px;
+    font-weight: 800;
+
+    line-height: 1.05;
+
+    text-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.login-card h1 span {
+    display: block;
+    color: #ffe28a;
+}
+
+.login-description {
+    max-width: 310px;
+
+    margin: 9px auto 14px;
+
+    color: rgba(255,255,255,0.9);
+
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+/* ==================================
+   PIN DISPLAY
+================================== */
+
+.pin-display {
+    display: flex;
+    justify-content: center;
+
+    gap: 8px;
+
+    margin-bottom: 7px;
+}
+
+.pin-box {
+    width: 36px;
+    height: 39px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 2px solid rgba(255,255,255,0.55);
+    border-radius: 9px;
+
+    background: rgba(255,255,255,0.15);
+
+    color: #ffe28a;
+
+    font-size: 21px;
+    font-weight: 900;
+
+    transition: all 0.25s ease;
+}
+
+.pin-box.filled {
+    border-color: #ffe28a;
+
+    background: rgba(255,226,138,0.2);
+
+    box-shadow: 0 0 12px rgba(255,226,138,0.2);
+}
+
+.pin-box.active {
+    border-color: #ffffff;
+    transform: scale(1.06);
+}
+
+/* ==================================
+   NUMBER PAD
+================================== */
+
+.number-pad {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 7px;
+
+    max-width: 245px;
+
+    margin: 0 auto;
+}
+
+.number-button {
+    height: 42px;
+
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 11px;
+
+    background: rgba(255,255,255,0.17);
+
+    color: #ffffff;
+
+    font-family: 'Nunito', sans-serif;
+    font-size: 18px;
+    font-weight: 900;
+
+    cursor: pointer;
+
+    transition:
+        background 0.25s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.number-button:hover {
+    background: rgba(255,226,138,0.35);
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+.number-button:active {
+    transform: scale(0.92);
+}
+
+.special-button {
+    color: #ffe28a;
+    font-size: 17px;
+}
+
+/* ==================================
+   UNLOCK BUTTON
+================================== */
+
+.unlock-button {
+    width: 100%;
+
+    margin-top: 14px;
+
+    padding: 12px 18px;
+
+    border: none;
+    border-radius: 50px;
+
+    background: linear-gradient(
+        135deg,
+        #ffe99a,
+        #ffca63
+    );
+
+    color: #35512d;
+
+    font-family: 'Nunito', sans-serif;
+    font-size: 13px;
+    font-weight: 900;
+
+    cursor: pointer;
+
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+
+    transition: box-shadow 0.3s ease;
+}
+
+.unlock-button:hover {
+    box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+}
+
+/* ==================================
+   FOOTER
+================================== */
+
+.login-footer {
+    margin-top: 12px;
+
+    color: rgba(255,255,255,0.85);
+
+    font-size: 10px;
+    font-weight: 700;
+}
+
+/* ==================================
+   SHORT SCREEN / LAPTOP
+================================== */
+
+@media (max-height: 750px) {
+
+    .login-card {
+        padding: 15px 22px;
+    }
+
+    .login-icon {
+        font-size: 30px;
+        margin-bottom: 3px;
+    }
+
+    .login-card h1 {
+        font-size: 27px;
+    }
+
+    .login-description {
+        margin: 6px auto 10px;
+    }
+
+    .pin-box {
+        height: 35px;
+        width: 34px;
+    }
+
+    .number-pad {
+        gap: 5px;
+    }
+
+    .number-button {
+        height: 37px;
+    }
+
+    .unlock-button {
+        margin-top: 10px;
+        padding: 10px 15px;
+    }
+
+    .login-footer {
+        margin-top: 8px;
+    }
+
+}
+
+/* ==================================
+   MOBILE RESPONSIVE
+================================== */
+
+@media (max-width: 480px) {
+
+    .login-page {
+        padding: 15px;
+    }
+
+    .login-card {
+        max-width: 360px;
+        padding: 20px 18px;
+    }
+
+    .login-card h1 {
+        font-size: 28px;
+    }
+
+    .login-description {
+        font-size: 12px;
+    }
+
+    .pin-box {
+        width: 36px;
+        height: 39px;
+    }
+
+    .number-pad {
+        max-width: 235px;
+    }
+
+    .number-button {
+        height: 42px;
+    }
+
+    .decoration-one {
+        font-size: 40px;
+    }
+
+    .decoration-two {
+        font-size: 40px;
+    }
+
+}
+
+/* ==================================
+   SMALL MOBILE
+================================== */
+
+@media (max-width: 360px) {
+
+    .login-card {
+        padding: 16px 12px;
+    }
+
+    .login-card h1 {
+        font-size: 25px;
+    }
+
+    .pin-display {
+        gap: 6px;
+    }
+
+    .pin-box {
+        width: 32px;
+        height: 36px;
+    }
+
+    .number-pad {
+        max-width: 215px;
+    }
+
+    .number-button {
+        height: 38px;
+    }
+
+}
+
+/* ==================================
+   WRONG PIN POPUP
+================================== */
+
+.popup-overlay {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(0, 20, 10, 0.65);
+
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+
+    z-index: 100;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+        opacity 0.3s ease,
+        visibility 0.3s ease;
+}
+
+.popup-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.popup-card {
+    width: 100%;
+    max-width: 340px;
+
+    padding: 30px 25px;
+
+    text-align: center;
+
+    border: 1px solid rgba(255,255,255,0.5);
+    border-radius: 28px;
+
+    background: linear-gradient(
+        145deg,
+        #ffffff,
+        #f0f8e9
+    );
+
+    box-shadow: 0 25px 70px rgba(0,0,0,0.3);
+
+    transform: scale(0.7);
+    opacity: 0;
+}
+
+.popup-icon {
+    font-size: 65px;
+    margin-bottom: 10px;
+}
+
+.popup-card h2 {
+    font-family: 'Baloo 2', cursive;
+
+    color: #35512d;
+
+    font-size: 29px;
+    font-weight: 800;
+
+    margin-bottom: 8px;
+}
+
+.popup-card p {
+    color: #687d5c;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    line-height: 1.6;
+}
+
+.popup-decoration {
+    margin: 15px 0;
+    font-size: 23px;
+}
+
+.popup-button {
+    width: 100%;
+
+    padding: 13px 20px;
+
+    border: none;
+    border-radius: 50px;
+
+    background: linear-gradient(
+        135deg,
+        #a8d77c,
+        #6da94e
+    );
+
+    color: #ffffff;
+
+    font-family: 'Nunito', sans-serif;
+    font-size: 15px;
+    font-weight: 900;
+
+    cursor: pointer;
+
+    box-shadow: 0 7px 18px rgba(75,130,48,0.25);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.popup-button:hover {
+    transform: translateY(-3px);
+
+    box-shadow: 0 10px 22px rgba(75,130,48,0.35);
+}
+
+.popup-button:active {
+    transform: scale(0.95);
+}
+
+/* ==================================
+   POPUP MOBILE
+================================== */
+
+@media (max-width: 480px) {
+
+    .popup-card {
+        max-width: 310px;
+        padding: 25px 20px;
+    }
+
+    .popup-icon {
+        font-size: 55px;
+    }
+
+    .popup-card h2 {
+        font-size: 26px;
+    }
+
+}
+
+/* ==================================
+   REDUCED MOTION
+================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+
+}

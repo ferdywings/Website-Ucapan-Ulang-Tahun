@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Secret Birthday Login</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="login.css">
+</head>
+
+<body>
+
+    <main class="login-page">
+
+        <!-- Background -->
+        <div class="background-overlay"></div>
+        <div class="sunlight"></div>
+
+        <!-- Login Card -->
+        <section class="login-card">
+
+            <div class="login-icon">🔐</div>
+
+            <div class="login-label">
+                Sebelum Masuk Ada Sandinya Derr!
+            </div>
+
+            <h1>
+                Hayo Dibuka
+                <span>Sandinya Tu Tebak Sendiri!</span>
+            </h1>
+
+            <p class="login-description">
+                Clue:
+                00110000 00110001 00110001 00110010 00110000 00110011
+            </p>
+
+            <!-- PIN Display -->
+            <div class="pin-display" id="pinDisplay">
+
+                <div class="pin-box"></div>
+                <div class="pin-box"></div>
+                <div class="pin-box"></div>
+                <div class="pin-box"></div>
+                <div class="pin-box"></div>
+                <div class="pin-box"></div>
+
+            </div>
+
+            <!-- Number Pad -->
+            <div class="number-pad">
+
+                <button class="number-button" data-number="1">1</button>
+                <button class="number-button" data-number="2">2</button>
+                <button class="number-button" data-number="3">3</button>
+
+                <button class="number-button" data-number="4">4</button>
+                <button class="number-button" data-number="5">5</button>
+                <button class="number-button" data-number="6">6</button>
+
+                <button class="number-button" data-number="7">7</button>
+                <button class="number-button" data-number="8">8</button>
+                <button class="number-button" data-number="9">9</button>
+
+                <button class="number-button special-button" id="clearButton">
+                    C
+                </button>
+
+                <button class="number-button" data-number="0">0</button>
+
+                <button class="number-button special-button" id="deleteButton">
+                    ⌫
+                </button>
+
+            </div>
+
+            <!-- Unlock Button -->
+            <button class="unlock-button" id="unlockButton">
+                Unlock Surprise <span>✨</span>
+            </button>
+
+            <p class="login-footer">
+                Dibuat Oleh Si tengil 💚
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- Wrong PIN Popup -->
+    <div class="popup-overlay" id="wrongPopup">
+
+        <div class="popup-card" id="popupCard">
+
+            <div class="popup-icon">🙈</div>
+
+            <h2>Aduhh Kamu Salah Derr!</h2>
+
+            <p>
+                Berusaha Lebih Keras Ya!
+            </p>
+
+            <div class="popup-decoration">
+                🌿 🦋 🌸
+            </div>
+
+            <button class="popup-button" id="tryAgainButton">
+                Coba Lagi 💚
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.14.2/gsap.min.js"></script>
+
+    <!-- JavaScript -->
+    <script src="login.js"></script>
+
+</body>
+</html>
