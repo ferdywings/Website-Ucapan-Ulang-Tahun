@@ -1138,3 +1138,48 @@ button {
         animation-duration: 0.01ms !important;
     }
 }
+
+/* PHOTO VAULT NAVIGATION */
+.vault-nav-link {
+    color: #e5c77e !important;
+    font-weight: 800;
+    transition: all 0.3s ease;
+}
+
+.vault-nav-link:hover {
+    color: #fff !important;
+}
+
+/* PHOTO VAULT NAVIGATION */
+.nav-links .vault-nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    color: #e5c77e;
+    font-weight: 800;
+
+    padding: 8px 14px;
+    border: 1px solid rgba(214, 182, 108, 0.45);
+    border-radius: 30px;
+
+    background: rgba(214, 182, 108, 0.08);
+
+    transition: all 0.3s ease;
+}
+
+.nav-links .vault-nav-link:hover {
+    color: #fff;
+    background: rgba(214, 182, 108, 0.2);
+    border-color: #d6b66c;
+    transform: translateY(-2px);
+}
+
+.vault-lock {
+    font-size: 14px;
+    transition: transform 0.3s ease;
+}
+
+.nav-links .vault-nav-link:hover .vault-lock {
+    transform: rotate(-12deg) scale(1.15);
+}

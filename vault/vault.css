@@ -1,0 +1,1166 @@
+
+/* =========================================
+   1. GLOBAL SETTINGS
+========================================= */
+
+:root {
+    --forest-dark: #102c26;
+    --forest-medium: #1d493a;
+    --forest-light: #315f49;
+    --gold: #d6b66c;
+    --gold-light: #f0d99c;
+    --cream: #f5ebdd;
+    --white: #ffffff;
+    --muted: #dce5dc;
+    --danger: #ff9292;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: var(--cream);
+    font-family: "Nunito", sans-serif;
+    background: var(--forest-dark);
+}
+
+button,
+a {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* =========================================
+   2. BACKGROUND
+========================================= */
+
+.vault-background {
+    position: fixed;
+    inset: 0;
+    z-index: -3;
+    background-image: url("../assets/images/bg brankas.jpg");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    transform: scale(1.03);
+}
+
+.background-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            circle at 50% 40%,
+            rgba(20, 62, 47, 0.18),
+            rgba(5, 19, 16, 0.68)
+        ),
+        linear-gradient(
+            180deg,
+            rgba(5, 20, 16, 0.38),
+            rgba(5, 20, 16, 0.68)
+        );
+}
+
+/* =========================================
+   3. NAVIGATION
+========================================= */
+
+.vault-nav {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    min-height: 85px;
+    padding: 20px 8%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    border-bottom: 1px solid rgba(214, 182, 108, 0.15);
+    background: rgba(9, 31, 25, 0.65);
+    backdrop-filter: blur(12px);
+}
+
+.nav-logo {
+    color: var(--cream);
+    font-family: "Baloo 2", cursive;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.nav-logo span {
+    margin-left: 5px;
+    color: var(--gold);
+}
+
+.back-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 18px;
+
+    color: var(--cream);
+    font-size: 13px;
+    font-weight: 800;
+
+    border: 1px solid rgba(214, 182, 108, 0.35);
+    border-radius: 30px;
+    transition: 0.3s ease;
+}
+
+.back-home:hover {
+    color: var(--forest-dark);
+    background: var(--gold);
+    border-color: var(--gold);
+    transform: translateY(-2px);
+}
+
+.back-home span {
+    font-size: 18px;
+}
+
+/* =========================================
+   4. MAIN LAYOUT
+========================================= */
+
+.vault-main {
+    width: 100%;
+    min-height: calc(100vh - 85px);
+}
+
+.vault-intro {
+    width: 100%;
+    padding: 55px 20px 90px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.intro-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 15px;
+
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.label-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 12px var(--gold);
+    animation: dotPulse 2s infinite;
+}
+
+@keyframes dotPulse {
+    0%, 100% {
+        opacity: 1;
+        box-shadow: 0 0 12px var(--gold);
+    }
+
+    50% {
+        opacity: 0.45;
+        box-shadow: 0 0 3px var(--gold);
+    }
+}
+
+.vault-intro h1 {
+    color: var(--cream);
+    font-family: "Baloo 2", cursive;
+    font-size: clamp(38px, 5vw, 62px);
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.vault-intro h1 span {
+    color: var(--gold);
+}
+
+.intro-description {
+    max-width: 470px;
+    margin-top: 13px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   5. VAULT DOOR
+========================================= */
+
+.vault-wrapper {
+    position: relative;
+    width: 260px;
+    height: 260px;
+    margin: 45px auto 35px;
+    perspective: 1000px;
+    scroll-margin-top: 40px;
+}
+
+.vault-door {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+
+    border: 8px solid #8b6a34;
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle at 35% 25%,
+            #42745b,
+            #1d493a 55%,
+            #102c26
+        );
+
+    box-shadow:
+        0 0 0 5px #d0aa5b,
+        0 0 0 10px rgba(10, 29, 23, 0.9),
+        0 0 35px rgba(214, 182, 108, 0.35),
+        inset 0 0 25px rgba(0, 0, 0, 0.55);
+
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    backface-visibility: visible;
+}
+
+.vault-door::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 2px solid rgba(240, 217, 156, 0.65);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.vault-door-inner {
+    position: absolute;
+    inset: 25px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(240, 217, 156, 0.35);
+    border-radius: 50%;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(64, 111, 82, 0.5),
+            rgba(10, 35, 28, 0.8)
+        );
+
+    backface-visibility: hidden;
+}
+
+.vault-top-decoration,
+.vault-bottom-decoration {
+    color: var(--gold-light);
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.vault-top-decoration {
+    margin-bottom: 15px;
+}
+
+.vault-bottom-decoration {
+    margin-top: 15px;
+}
+
+.vault-emblem {
+    width: 75px;
+    height: 75px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    background: rgba(8, 29, 22, 0.7);
+
+    box-shadow:
+        0 0 15px rgba(214, 182, 108, 0.25),
+        inset 0 0 12px rgba(214, 182, 108, 0.15);
+}
+
+.vault-emblem span {
+    color: var(--gold-light);
+    font-size: 42px;
+    line-height: 1;
+}
+
+.vault-handle {
+    position: absolute;
+    top: 50%;
+    right: -15px;
+
+    width: 35px;
+    height: 35px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 4px solid #a17c3e;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #f0d99c, #a17c3e);
+
+    transform: translateY(-50%);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
+}
+
+.handle-center {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #49351c;
+}
+
+.vault-shadow {
+    position: absolute;
+    left: 50%;
+    bottom: -18px;
+
+    width: 220px;
+    height: 30px;
+
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.55);
+
+    filter: blur(12px);
+    transform: translateX(-50%);
+}
+
+/* =========================================
+   6. PIN PANEL
+========================================= */
+
+.pin-panel {
+    position: relative;
+    z-index: 20;
+
+    width: min(100% - 30px, 390px);
+    margin: 0 auto;
+    padding: 28px 25px;
+
+    color: var(--cream);
+    border: 1px solid rgba(214, 182, 108, 0.55);
+    border-radius: 22px;
+
+    background: rgba(11, 34, 27, 0.97);
+    backdrop-filter: blur(14px);
+
+    box-shadow:
+        0 20px 55px rgba(0, 0, 0, 0.42),
+        0 0 25px rgba(214, 182, 108, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.pin-heading {
+    text-align: center;
+}
+
+.lock-icon {
+    width: 43px;
+    height: 43px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 0 auto 12px;
+
+    color: var(--gold);
+    font-size: 25px;
+
+    border: 1px solid rgba(214, 182, 108, 0.35);
+    border-radius: 50%;
+    background: rgba(214, 182, 108, 0.08);
+}
+
+.pin-heading h2 {
+    color: var(--gold-light);
+    font-family: "Baloo 2", cursive;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.pin-heading p {
+    margin-top: 5px;
+    color: #e3eadf;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* PIN DOTS */
+
+.pin-display {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin: 25px 0 12px;
+}
+
+.pin-dot {
+    width: 12px;
+    height: 12px;
+
+    border: 1.5px solid rgba(240, 217, 156, 0.85);
+    border-radius: 50%;
+    background: transparent;
+
+    transition: 0.2s ease;
+}
+
+.pin-dot.active,
+.pin-dot.filled {
+    border-color: var(--gold);
+    background: var(--gold);
+    box-shadow: 0 0 12px rgba(214, 182, 108, 0.7);
+}
+
+.pin-message {
+    min-height: 20px;
+    margin-bottom: 18px;
+
+    color: #e3eadf;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.pin-message.error {
+    color: var(--danger);
+}
+
+.pin-message.success {
+    color: var(--gold-light);
+}
+
+/* =========================================
+   7. NUMERIC KEYPAD
+========================================= */
+
+.keypad {
+    width: min(100%, 250px);
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+
+    margin: 0 auto;
+}
+
+.keypad-button {
+    height: 46px;
+
+    color: #fff8e9;
+    font-size: 17px;
+    font-weight: 800;
+
+    border: 1px solid rgba(214, 182, 108, 0.38);
+    border-radius: 12px;
+
+    background: rgba(255, 255, 255, 0.09);
+    transition: 0.2s ease;
+}
+
+.keypad-button:hover {
+    color: var(--forest-dark);
+    border-color: var(--gold);
+    background: var(--gold-light);
+    transform: translateY(-2px);
+}
+
+.keypad-button:active {
+    transform: scale(0.94);
+}
+
+.keypad-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.keypad-action {
+    color: var(--gold);
+    font-size: 14px;
+}
+
+/* =========================================
+   8. UNLOCK BUTTON
+========================================= */
+
+.unlock-button {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    margin-top: 22px;
+    padding: 13px 20px;
+
+    color: var(--forest-dark);
+    font-size: 13px;
+    font-weight: 900;
+
+    border: none;
+    border-radius: 30px;
+
+    background: linear-gradient(
+        135deg,
+        #f0d99c,
+        #d6b66c
+    );
+
+    box-shadow: 0 5px 20px rgba(214, 182, 108, 0.2);
+    transition: 0.3s ease;
+}
+
+.unlock-button:hover {
+    box-shadow: 0 8px 25px rgba(214, 182, 108, 0.4);
+    transform: translateY(-3px);
+}
+
+.unlock-button:active {
+    transform: scale(0.97);
+}
+
+.unlock-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* =========================================
+   9. OPENED VAULT STATE
+========================================= */
+
+.vault-intro.unlocked {
+    padding-bottom: 35px;
+}
+
+.vault-intro.unlocked .pin-panel {
+    display: none !important;
+}
+
+.vault-intro.unlocked .vault-wrapper {
+    margin-bottom: 0;
+}
+
+.vault-door.opened {
+    pointer-events: none;
+}
+
+/* =========================================
+   10. MEMORY COLLECTION
+========================================= */
+
+.memory-collection {
+    width: min(1100px, 90%);
+    margin: 0 auto;
+    padding: 45px 0 100px;
+    scroll-margin-top: 30px;
+}
+
+.memory-collection[hidden] {
+    display: none !important;
+}
+
+.collection-heading {
+    margin-bottom: 35px;
+    text-align: center;
+}
+
+.collection-label {
+    margin-bottom: 10px;
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.collection-heading h2 {
+    color: var(--cream);
+    font-family: "Baloo 2", cursive;
+    font-size: clamp(30px, 4vw, 44px);
+    font-weight: 800;
+}
+
+.collection-heading h2 span {
+    color: var(--gold);
+}
+
+.collection-heading > p:last-child {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* =========================================
+   11. PHOTO GALLERY
+========================================= */
+
+.photo-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+
+    width: 100%;
+    max-width: 1100px;
+    margin: 45px auto 0;
+}
+
+.vault-photo-card {
+    min-width: 0;
+    opacity: 0;
+    animation: photoReveal 0.6s ease forwards;
+    animation-delay: calc(var(--photo-index) * 0.045s);
+}
+
+@keyframes photoReveal {
+    from {
+        opacity: 0;
+        transform: translateY(25px) rotate(-2deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) rotate(0);
+    }
+}
+
+.vault-photo-button {
+    display: block;
+    width: 100%;
+    padding: 12px 12px 18px;
+
+    border: 1px solid rgba(214, 182, 108, 0.35);
+    border-radius: 5px;
+
+    background: #f5ebdd;
+    cursor: pointer;
+    text-align: left;
+
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.25);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.vault-photo-card:nth-child(even) .vault-photo-button {
+    transform: rotate(2deg);
+}
+
+.vault-photo-card:nth-child(odd) .vault-photo-button {
+    transform: rotate(-2deg);
+}
+
+.vault-photo-button:hover {
+    transform: translateY(-9px) rotate(0deg) scale(1.035) !important;
+    box-shadow: 0 20px 35px rgba(0, 0, 0, 0.35);
+}
+
+.vault-photo-frame {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: #ded2bd;
+}
+
+.vault-photo-frame img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.vault-photo-button:hover img {
+    transform: scale(1.07);
+}
+
+.vault-photo-info {
+    padding: 14px 5px 0;
+    color: #263b30;
+    font-family: "Nunito", sans-serif;
+}
+
+.vault-photo-number {
+    display: block;
+    font-family: "Baloo 2", cursive;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.vault-photo-info p {
+    margin: 3px 0 0;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #6d7168;
+}
+
+/* =========================================
+   12. PHOTO LIGHTBOX
+========================================= */
+
+.vault-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+
+    padding: 35px;
+    background: rgba(5, 16, 13, 0.94);
+    backdrop-filter: blur(10px);
+
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.vault-lightbox.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.lightbox-content {
+    width: min(650px, 75vw);
+    max-height: 90vh;
+    text-align: center;
+}
+
+.lightbox-image {
+    display: block;
+    max-width: 100%;
+    max-height: 72vh;
+    margin: auto;
+    object-fit: contain;
+
+    border: 9px solid #f5ebdd;
+    border-bottom-width: 35px;
+    border-radius: 3px;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.lightbox-caption {
+    margin-top: 15px;
+    color: #f5ebdd;
+    font-family: "Nunito", sans-serif;
+}
+
+.lightbox-caption h3 {
+    margin: 0;
+    color: #e5c77e;
+    font-family: "Baloo 2", cursive;
+    font-size: 23px;
+}
+
+.lightbox-caption p {
+    margin: 4px 0;
+    color: #c5d0c5;
+    font-size: 14px;
+}
+
+.lightbox-close,
+.lightbox-prev,
+.lightbox-next {
+    position: absolute;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(214, 182, 108, 0.5);
+    border-radius: 50%;
+
+    color: #f5ebdd;
+    background: rgba(49, 95, 73, 0.7);
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+.lightbox-close:hover,
+.lightbox-prev:hover,
+.lightbox-next:hover {
+    color: #fff;
+    background: #315f49;
+    transform: scale(1.1);
+}
+
+.lightbox-close {
+    top: 25px;
+    right: 30px;
+    width: 45px;
+    height: 45px;
+    font-size: 30px;
+}
+
+.lightbox-prev,
+.lightbox-next {
+    top: 50%;
+    width: 48px;
+    height: 48px;
+    font-size: 18px;
+}
+
+.lightbox-prev {
+    left: 25px;
+}
+
+.lightbox-next {
+    right: 25px;
+}
+
+body.lightbox-open {
+    overflow: hidden;
+}
+
+/* =========================================
+   13. RESPONSIVE - TABLET
+========================================= */
+
+@media (max-width: 768px) {
+
+    .vault-nav {
+        min-height: 70px;
+        padding: 15px 5%;
+    }
+
+    .nav-logo {
+        font-size: 21px;
+    }
+
+    .back-home {
+        padding: 8px 12px;
+        font-size: 11px;
+    }
+
+    .vault-intro {
+        padding-top: 45px;
+    }
+
+    .intro-description {
+        max-width: 360px;
+        font-size: 13px;
+    }
+
+    .vault-wrapper {
+        width: 225px;
+        height: 225px;
+        margin-top: 40px;
+    }
+
+    .vault-door {
+        border-width: 7px;
+    }
+
+    .vault-door-inner {
+        inset: 22px;
+    }
+
+    .vault-emblem {
+        width: 65px;
+        height: 65px;
+    }
+
+    .vault-emblem span {
+        font-size: 36px;
+    }
+
+    .vault-handle {
+        width: 30px;
+        height: 30px;
+        right: -13px;
+    }
+
+    .pin-panel {
+        padding: 25px 20px;
+    }
+
+    .photo-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .vault-photo-button {
+        padding: 8px 8px 13px;
+    }
+
+    .vault-photo-number {
+        font-size: 14px;
+    }
+
+    .vault-photo-info p {
+        font-size: 11px;
+    }
+
+    .vault-lightbox {
+        padding: 20px 12px;
+        gap: 8px;
+    }
+
+    .lightbox-content {
+        width: 75vw;
+    }
+
+    .lightbox-prev {
+        left: 5px;
+    }
+
+    .lightbox-next {
+        right: 5px;
+    }
+
+    .lightbox-prev,
+    .lightbox-next {
+        width: 35px;
+        height: 35px;
+        font-size: 14px;
+    }
+
+    .lightbox-image {
+        max-height: 65vh;
+    }
+}
+
+/* =========================================
+   14. RESPONSIVE - MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+
+    .vault-nav {
+        padding: 13px 5%;
+    }
+
+    .nav-logo {
+        font-size: 19px;
+    }
+
+    .back-home {
+        gap: 5px;
+        padding: 8px 10px;
+        font-size: 10px;
+    }
+
+    .vault-intro {
+        padding: 40px 15px 70px;
+    }
+
+    .intro-label {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .vault-intro h1 {
+        font-size: 39px;
+    }
+
+    .intro-description {
+        font-size: 12px;
+    }
+
+    .vault-wrapper {
+        width: 205px;
+        height: 205px;
+        margin: 35px auto 30px;
+    }
+
+    .vault-top-decoration,
+    .vault-bottom-decoration {
+        font-size: 8px;
+    }
+
+    .vault-emblem {
+        width: 58px;
+        height: 58px;
+    }
+
+    .vault-emblem span {
+        font-size: 32px;
+    }
+
+    .pin-panel {
+        width: min(100%, 350px);
+        padding: 23px 18px;
+        background: rgba(11, 34, 27, 0.98);
+    }
+
+    .pin-heading h2 {
+        font-size: 21px;
+    }
+
+    .pin-heading p {
+        font-size: 12px;
+    }
+
+    .pin-display {
+        gap: 12px;
+    }
+
+    .keypad {
+        gap: 8px;
+    }
+
+    .keypad-button {
+        height: 44px;
+    }
+
+    .memory-collection {
+        width: 92%;
+    }
+
+    .photo-gallery {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .vault-photo-button {
+        padding: 6px 6px 10px;
+    }
+
+    .lightbox-close {
+        top: 12px;
+        right: 12px;
+    }
+
+    .lightbox-caption h3 {
+        font-size: 19px;
+    }
+}
+
+/* =========================================
+   15. PIN PANEL VISIBILITY FIX
+========================================= */
+
+/* Panel PIN selalu terlihat sebelum brankas dibuka. */
+.vault-intro:not(.unlocked) .pin-panel {
+    display: block !important;
+    position: relative !important;
+    z-index: 20 !important;
+
+    opacity: 1 !important;
+    visibility: visible !important;
+
+    color: var(--cream) !important;
+    background: rgba(11, 34, 27, 0.98) !important;
+
+    border: 1px solid rgba(214, 182, 108, 0.7);
+    border-radius: 22px;
+
+    box-shadow:
+        0 20px 55px rgba(0, 0, 0, 0.5),
+        0 0 24px rgba(214, 182, 108, 0.08);
+}
+
+/* Pastikan isi panel tidak ikut transparan. */
+.vault-intro:not(.unlocked) .pin-panel * {
+    visibility: visible !important;
+}
+
+.vault-intro:not(.unlocked) .pin-heading h2 {
+    color: var(--gold-light) !important;
+}
+
+.vault-intro:not(.unlocked) .pin-heading p,
+.vault-intro:not(.unlocked) .pin-message {
+    color: #f5ebdd !important;
+}
+
+.vault-intro:not(.unlocked) .pin-dot {
+    border-color: rgba(240, 217, 156, 0.85);
+}
+
+.vault-intro:not(.unlocked) .pin-dot.active,
+.vault-intro:not(.unlocked) .pin-dot.filled {
+    border-color: var(--gold);
+    background: var(--gold);
+    box-shadow: 0 0 12px rgba(214, 182, 108, 0.7);
+}
+
+.vault-intro:not(.unlocked) .keypad-button {
+    color: #fff8e9 !important;
+    background: rgba(255, 255, 255, 0.12) !important;
+    border-color: rgba(214, 182, 108, 0.45);
+}
+
+.vault-intro:not(.unlocked) .unlock-button {
+    color: var(--forest-dark) !important;
+    background: linear-gradient(
+        135deg,
+        #f0d99c,
+        #d6b66c
+    ) !important;
+}
+
+/* Setelah PIN benar, panel disembunyikan oleh class unlocked. */
+.vault-intro.unlocked .pin-panel {
+    display: none !important;
+}
+
+/* =========================================
+   16. REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto !important;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .vault-photo-card {
+        animation: none;
+        opacity: 1;
+    }
+
+    .vault-photo-button,
+    .vault-photo-frame img {
+        transition: none;
+    }
+}
+

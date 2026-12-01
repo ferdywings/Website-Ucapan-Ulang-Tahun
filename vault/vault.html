@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#102c26">
+    <title>Our Little Secret | Photo Vault</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="vault.css">
+</head>
+
+<body>
+
+    <!-- BACKGROUND -->
+    <div class="vault-background"></div>
+    <div class="background-overlay"></div>
+
+    <!-- NAVIGATION -->
+    <nav class="vault-nav">
+        <a href="../main/main.html" class="nav-logo">
+            Our Memories<span>♡</span>
+        </a>
+
+        <a href="../main/main.html" class="back-home">
+            <span>←</span> Back to Home
+        </a>
+    </nav>
+
+    <!-- VAULT INTRO -->
+    <main class="vault-main">
+
+        <section class="vault-intro" id="vaultIntro">
+
+            <div class="intro-label">
+                <span class="label-dot"></span>
+                A PRIVATE COLLECTION
+            </div>
+
+            <h1>
+                Our Little <span>Secret</span>
+            </h1>
+
+            <p class="intro-description">
+                Some memories are too precious to be left unseen.
+                A little place where our beautiful moments are kept.
+            </p>
+
+            <!-- VAULT -->
+            <div class="vault-wrapper" id="vaultWrapper">
+
+                <div class="vault-door" id="vaultDoor">
+
+                    <div class="vault-door-inner">
+
+                        <div class="vault-top-decoration">
+                            OUR MEMORIES
+                        </div>
+
+                        <div class="vault-emblem">
+                            <span>♡</span>
+                        </div>
+
+                        <div class="vault-handle">
+                            <div class="handle-center"></div>
+                        </div>
+
+                        <div class="vault-bottom-decoration">
+                            EST. WITH LOVE
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="vault-shadow"></div>
+
+            </div>
+
+            <!-- PIN PANEL -->
+            <div class="pin-panel" id="pinPanel">
+
+                <div class="pin-heading">
+                    <div class="lock-icon">♧</div>
+
+                    <h2>Unlock Our Memories</h2>
+
+                    <p>
+                        Enter our special secret code to open the vault.
+                    </p>
+                </div>
+
+                <!-- PIN DISPLAY -->
+                <div class="pin-display" id="pinDisplay"
+                     aria-label="PIN input">
+
+                    <span class="pin-dot"></span>
+                    <span class="pin-dot"></span>
+                    <span class="pin-dot"></span>
+                    <span class="pin-dot"></span>
+                    <span class="pin-dot"></span>
+                    <span class="pin-dot"></span>
+
+                </div>
+
+                <p class="pin-message" id="pinMessage" aria-live="polite">
+                    Enter your 6-digit secret code
+                </p>
+
+                <!-- NUMERIC KEYPAD -->
+                <div class="keypad">
+
+                    <button class="keypad-button" data-key="1">1</button>
+                    <button class="keypad-button" data-key="2">2</button>
+                    <button class="keypad-button" data-key="3">3</button>
+
+                    <button class="keypad-button" data-key="4">4</button>
+                    <button class="keypad-button" data-key="5">5</button>
+                    <button class="keypad-button" data-key="6">6</button>
+
+                    <button class="keypad-button" data-key="7">7</button>
+                    <button class="keypad-button" data-key="8">8</button>
+                    <button class="keypad-button" data-key="9">9</button>
+
+                    <button class="keypad-button keypad-action"
+                            data-action="clear">C</button>
+
+                    <button class="keypad-button" data-key="0">0</button>
+
+                    <button class="keypad-button keypad-action"
+                            data-action="delete">⌫</button>
+
+                </div>
+
+                <button class="unlock-button" id="unlockButton">
+                    <span>Unlock Our Vault</span>
+                    <span>♡</span>
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- MEMORY COLLECTION -->
+        <section class="memory-collection" id="memoryCollection"
+                 hidden>
+
+            <div class="collection-heading">
+                <p class="collection-label">OUR PRIVATE COLLECTION</p>
+
+                <h2>Beautiful Moments, <span>Forever</span></h2>
+
+                <p>
+                    Every picture holds a story worth remembering.
+                </p>
+            </div>
+
+            <div class="photo-gallery" id="photoGallery">
+                <!-- Foto akan ditambahkan pada tahap berikutnya. -->
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.14.2/gsap.min.js"></script>
+
+    <!-- JavaScript -->
+    <script src="vault.js"></script>
+
+</body>
+</html>
